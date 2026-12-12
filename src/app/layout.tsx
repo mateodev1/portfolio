@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Header, Toaster } from "@/components";
+import { Header } from "@/components";
 import { site } from "@/content";
 
 import "./globals.css";
@@ -28,7 +28,6 @@ export default function RootLayout({
       <body className="flex min-h-screen w-full flex-col items-center overflow-x-hidden bg-gray-200">
         <Header />
         <main className="flex w-full flex-col items-center">{children}</main>
-        <Toaster />
         <footer className="text_sm py-8 text-center text-gray-400">
           © {new Date().getFullYear()} Mateo Pedehontaa · matdev.site
         </footer>
