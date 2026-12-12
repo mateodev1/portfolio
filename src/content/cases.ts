@@ -18,7 +18,7 @@ export const cases: CaseStudy[] = [
     name: "Tienda online de supermercado",
     problem: "Un supermercado de Córdoba quería vender por internet.",
     solution:
-      "Una tienda online propia, rápida y pensada para comprar desde el teléfono, con la gestión de productos detrás.",
+      "Una tienda online propia, rápida y pensada para comprar desde el teléfono.",
     outcome: "Funcionando en producción.",
   },
   {
@@ -29,6 +29,6 @@ export const cases: CaseStudy[] = [
     solution:
       "Diseño completo del sistema: recolección diaria de ofertas de empleo, recomendaciones personalizadas según el perfil de cada usuario y un recomendador de carreras.",
     outcome:
-      "En producción, con copias de seguridad diarias y monitoreo. Hoy coordino a los dos desarrolladores que trabajan en el producto.",
+      "En producción, con copias de seguridad diarias y monitoreo. Hoy coordino a dos desarrolladores en el proyecto.",
   },
 ];

@@ -44,3 +44,11 @@ describe.skipIf(!base)(`static server at ${base}`, () => {
     expect(res.location).toBe("https://matdev.site/sobre-mi/");
   });
 });
+
+describe.skipIf(!base)(`static asset caching at ${base}`, () => {
+  it("does not mark a missing static asset as immutable", async () => {
+    const res = await get("/_next/static/chunks/does-not-exist.js");
+    expect(res.status).toBe(404);
+    expect(res.headers.get("cache-control") ?? "").not.toContain("immutable");
+  });
+});

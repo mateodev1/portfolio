@@ -42,7 +42,11 @@ Requiere tu cuenta de Cloudflare.
 
    Copiar el JSON de credenciales a `~/apps/matdev/secrets/cloudflare_credentials`,
    y `deploy/cloudflared.yaml.template` a `~/apps/matdev/cloudflared.yaml`,
-   reemplazando `<TUNNEL_ID>`.
+   reemplazando `<TUNNEL_ID>`. El contenedor de `cloudflared` corre como usuario sin privilegios (uid 65532), así que el JSON tiene que ser legible (como en `agroclima`; la carpeta `secrets/` en `700` lo protege):
+
+   ```bash
+   chmod 644 ~/apps/matdev/secrets/cloudflare_credentials
+   ```
 
 ## Publicar
 

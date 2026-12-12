@@ -39,7 +39,6 @@ const config = {
     },
   },
   plugins: [
-    require("tailwindcss-animate"),
     function ({ addUtilities }: { addUtilities: any }) {
       addUtilities({
         ".text-shadow-lg": {

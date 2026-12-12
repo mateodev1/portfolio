@@ -15,7 +15,7 @@ export const AboutTeaser = () => (
         <p className="subtitle text-red">Quién soy</p>
         <p className="text_md text-gray-500">
           Soy Mateo Pedehontaa, desarrollador full stack. Llevo productos de un prototipo a
-          producción, para empresas como Declix y para proyectos propios como Agro Previsión. Uso
+          producción, en Declix y en proyectos propios como Agro Previsión. Uso
           IA todos los días para construir más rápido, sin descuidar lo que hace que un sistema
           funcione bien.
         </p>
