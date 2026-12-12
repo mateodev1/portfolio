@@ -1,6 +1,3 @@
-export * from "./Home";
-export * from "./MyService";
-export * from "./Contact";
 
 export * from "./ui/button";
 export * from "./ui/avatar";
@@ -23,3 +20,6 @@ export * from "./ui/switch";
 export * from "./ui/checkbox";
 export * from "./ui/dialog";
 export * from "./ui/pagination";
+export * from "./home";
+export * from "./nav/Header";
+export * from "./ExternalLink";

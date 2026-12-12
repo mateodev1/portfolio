@@ -1,10 +1,14 @@
-import { Contact, Home } from "@/components";
+import { AboutTeaser, Cases, ContactCta, Hero, Process, Services } from "@/components";
 
 export default function HomePage() {
   return (
-    <div className="w-full">
-      <Home />
-      <Contact />
-    </div>
+    <>
+      <Hero />
+      <Services />
+      <Process />
+      <Cases />
+      <AboutTeaser />
+      <ContactCta />
+    </>
   );
 }

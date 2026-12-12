@@ -1,6 +1,22 @@
-import { Toaster } from "@/components";
+import type { Metadata } from "next";
+import { Header, Toaster } from "@/components";
+import { site } from "@/content";
 
 import "./globals.css";
+
+export const metadata: Metadata = {
+  metadataBase: new URL(site.url),
+  title: site.title,
+  description: site.description,
+  openGraph: {
+    title: site.title,
+    description: site.description,
+    url: "/",
+    siteName: "matdev",
+    locale: "es_AR",
+    type: "website",
+  },
+};
 
 export default function RootLayout({
   children,
@@ -9,14 +25,12 @@ export default function RootLayout({
 }) {
   return (
     <html lang="es">
-      <body className="w-screen min-h-screen flex flex-col items-center bg-[#16181D] px-5 md:p-0">
-        <main className="flex justify-center items-center w-full flex-col">
-          {children}
-        </main>
-
+      <body className="flex min-h-screen w-full flex-col items-center overflow-x-hidden bg-gray-200">
+        <Header />
+        <main className="flex w-full flex-col items-center">{children}</main>
         <Toaster />
-        <footer className="text-center leading-[4rem] opacity-70">
-          © {new Date().getFullYear()} mateo_developments
+        <footer className="text_sm py-8 text-center text-gray-400">
+          © {new Date().getFullYear()} Mateo Pedehontaa · matdev.site
         </footer>
       </body>
     </html>
