@@ -1,5 +1,3 @@
-export * from "./projects/ProjectForm";
-export * from "./projects/ProjectList";
 export * from "./Home";
 export * from "./MyService";
 export * from "./Contact";
@@ -19,7 +17,6 @@ export * from "./ui/use-toast";
 export * from "./ui/drawer";
 export * from "./ui/carousel";
 export * from "./ui/card";
-export * from "./ui/form";
 export * from "./ui/table";
 export * from "./ui/sheet";
 export * from "./ui/switch";

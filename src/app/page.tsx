@@ -1,14 +1,9 @@
-import { Contact, Home, MyService, ProjectList } from "@/components";
+import { Contact, Home } from "@/components";
 
-export default function homePage() {
+export default function HomePage() {
   return (
     <div className="w-full">
       <Home />
-
-      <ProjectList />
-
-      <MyService />
-
       <Contact />
     </div>
   );
