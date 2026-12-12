@@ -1,0 +1,54 @@
+# Production stack for matdev.site on vps-produccion (/home/mateo/apps/matdev).
+# Same shape as agroclima: no host ports, Cloudflare terminates public HTTPS
+# and reaches Caddy through the tunnel container on the internal network.
+name: matdev
+
+services:
+  web:
+    image: caddy:2.11.2-alpine
+    restart: unless-stopped
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./site:/srv:ro
+    tmpfs:
+      - /data
+      - /config
+    read_only: true
+    cap_drop: [ALL]
+    # The caddy binary carries the file capability to bind :80.
+    cap_add: [NET_BIND_SERVICE]
+    security_opt: [no-new-privileges:true]
+    networks: [web]
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1/"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 5s
+
+  tunnel:
+    image: cloudflare/cloudflared:2026.11.0
+    profiles: [tunnel]
+    restart: unless-stopped
+    command:
+      - tunnel
+      - --no-autoupdate
+      - --config
+      - /etc/cloudflared/config.yaml
+      - run
+    volumes:
+      - ./cloudflared.yaml:/etc/cloudflared/config.yaml:ro
+    secrets: [cloudflare_credentials]
+    networks: [web]
+    depends_on:
+      web: { condition: service_healthy }
+    security_opt: [no-new-privileges:true]
+    read_only: true
+    cap_drop: [ALL]
+
+networks:
+  web: {}
+
+secrets:
+  cloudflare_credentials:
+    file: ./secrets/cloudflare_credentials

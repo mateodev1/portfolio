@@ -1,0 +1,10 @@
+# Copy to cloudflared.yaml on the server and replace <TUNNEL_ID>.
+tunnel: <TUNNEL_ID>
+credentials-file: /run/secrets/cloudflare_credentials
+
+ingress:
+  - hostname: matdev.site
+    service: http://web:80
+  - hostname: www.matdev.site
+    service: http://web:80
+  - service: http_status:404

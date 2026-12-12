@@ -1,0 +1,7 @@
+# Local testing only: serve the repo's out/ on http://localhost:8080.
+services:
+  web:
+    ports:
+      - "8080:80"
+    volumes:
+      - ../out:/srv:ro
