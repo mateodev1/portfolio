@@ -148,3 +148,44 @@
     animation: none;
   }
 }
+
+/* Hover response for cards and pill buttons. */
+.card-lift {
+  transition:
+    transform 200ms ease,
+    border-color 200ms ease;
+}
+
+.btn-press {
+  transition:
+    transform 150ms ease,
+    opacity 150ms ease;
+}
+
+@media (hover: hover) {
+  .card-lift:hover {
+    transform: translateY(-4px);
+    border-color: #878ea1;
+  }
+
+  /* The recommended plan keeps its accent border. */
+  .card-lift.border-red:hover {
+    border-color: #e3646e;
+  }
+
+  .btn-press:hover {
+    transform: translateY(-1px);
+  }
+}
+
+.btn-press:active {
+  transform: scale(0.97);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-lift:hover,
+  .btn-press:hover,
+  .btn-press:active {
+    transform: none;
+  }
+}

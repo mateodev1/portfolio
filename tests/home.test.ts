@@ -80,4 +80,10 @@ describe("home", () => {
     expect(html().match(/hero-enter/g)!.length).toBeGreaterThanOrEqual(4);
     expect(css().includes("enter-up")).toBe(true);
   });
+
+  it("gives cards and primary buttons a hover response", () => {
+    expect(html().match(/class="[^"]*card-lift/g)!.length).toBeGreaterThanOrEqual(8);
+    expect(html().match(/class="[^"]*btn-press/g)!.length).toBeGreaterThanOrEqual(5);
+    expect(css().includes(".card-lift:hover")).toBe(true);
+  });
 });

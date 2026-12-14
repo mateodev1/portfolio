@@ -23,7 +23,7 @@ export const Services = () => (
         {services.map(({ id, title, description, icon }) => {
           const Icon = icons[icon];
           return (
-            <article key={id} className="flex flex-col gap-3 rounded-xl border border-gray-300 bg-gray-100 p-6">
+            <article key={id} className="card-lift flex flex-col gap-3 rounded-xl border border-gray-300 bg-gray-100 p-6">
               <Icon size={32} className="text-red" />
               <h3 className="title_sm text-lg text-gray-600">{title}</h3>
               <p className="text_sm text-gray-400">{description}</p>

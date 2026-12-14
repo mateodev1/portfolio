@@ -15,7 +15,7 @@ export const Cases = () => (
         {cases.map(({ id, name, problem, solution, outcome, url, image }) => (
           <article
             key={id}
-            className="grid grid-cols-1 gap-6 overflow-hidden rounded-xl border border-gray-300 bg-gray-100 md:grid-cols-5"
+            className="card-lift grid grid-cols-1 gap-6 overflow-hidden rounded-xl border border-gray-300 bg-gray-100 md:grid-cols-5"
           >
             {image && (
               <div className="md:col-span-2">

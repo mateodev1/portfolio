@@ -26,7 +26,7 @@ export const Header = () => (
         ))}
         <a
           href={mailtoHref("Quiero un proyecto")}
-          className="rounded-full bg-red px-4 py-2 text_sm font-semibold text-gray-100 hover:opacity-90"
+          className="btn-press rounded-full bg-red px-4 py-2 text_sm font-semibold text-gray-100 hover:opacity-90"
         >
           Escribime
         </a>

@@ -19,7 +19,7 @@ export const ContactCta = () => (
       </p>
       <a
         href={mailtoHref("Quiero un proyecto")}
-        className="flex items-center gap-3 rounded-full bg-red px-6 py-3 text_md font-semibold text-gray-100 hover:opacity-90"
+        className="btn-press flex items-center gap-3 rounded-full bg-red px-6 py-3 text_md font-semibold text-gray-100 hover:opacity-90"
       >
         <EnvelopeSimple size={22} />
         <span className="break-all">{site.email}</span>

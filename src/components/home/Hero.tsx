@@ -24,7 +24,7 @@ export const Hero = () => (
       <div className="hero-enter flex flex-col items-center gap-3 sm:flex-row" style={enter(3)}>
         <a
           href={mailtoHref("Quiero un proyecto")}
-          className="rounded-full bg-red px-6 py-3 text_md font-semibold text-gray-100 hover:opacity-90"
+          className="btn-press rounded-full bg-red px-6 py-3 text_md font-semibold text-gray-100 hover:opacity-90"
         >
           Contame tu proyecto
         </a>

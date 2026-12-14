@@ -15,7 +15,7 @@ export const Plans = () => (
         {plans.map(({ id, name, price, maintenance, description, cta, recommended }) => (
           <article
             key={id}
-            className={`relative flex flex-col gap-4 rounded-xl border bg-gray-100 p-6 ${
+            className={`card-lift relative flex flex-col gap-4 rounded-xl border bg-gray-100 p-6 ${
               recommended ? "border-red ring-1 ring-red" : "border-gray-300"
             }`}
           >
@@ -35,8 +35,8 @@ export const Plans = () => (
               aria-label={`${cta}: ${name}`}
               className={
                 recommended
-                  ? "rounded-full bg-red px-6 py-3 text-center text_md font-semibold text-gray-100 hover:opacity-90"
-                  : "rounded-full border border-gray-300 px-6 py-3 text-center text_md text-gray-500 hover:text-gray-600"
+                  ? "btn-press rounded-full bg-red px-6 py-3 text-center text_md font-semibold text-gray-100 hover:opacity-90"
+                  : "btn-press rounded-full border border-gray-300 px-6 py-3 text-center text_md text-gray-500 hover:text-gray-600"
               }
             >
               {cta}
