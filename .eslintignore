@@ -2,5 +2,6 @@ node_modules/
 coverage/
 .idea/
 .next/
+.next-dev/
 .vscode/
 build/
