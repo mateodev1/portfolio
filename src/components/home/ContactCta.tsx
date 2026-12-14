@@ -1,14 +1,16 @@
 import { EnvelopeSimple, GithubLogo, LinkedinLogo } from "@phosphor-icons/react/dist/ssr";
 import { site } from "@/content";
 import { mailtoHref } from "@/lib/mailto";
+import { CodeLinesBackground } from "../CodeLinesBackground";
 import { ExternalLink } from "../ExternalLink";
 
 export const ContactCta = () => (
   <section
     id="contacto"
-    className="w-full bg-[url('/bg/Contacts.png')] bg-cover bg-no-repeat px-5 py-24"
+    className="relative w-full overflow-hidden px-5 py-24"
   >
-    <div className="mx-auto flex max-w-2xl flex-col items-center gap-6 text-center">
+    <CodeLinesBackground seed={23} rows={10} />
+    <div className="relative mx-auto flex max-w-2xl flex-col items-center gap-6 text-center">
       <p className="subtitle text-purple">Contacto</p>
       <h2 className="title_md text-gray-600 md:text-[32px]">¿Tenés un proyecto en mente?</h2>
       <p className="text_md text-gray-400">

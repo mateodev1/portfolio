@@ -1,11 +1,13 @@
 import { mailtoHref } from "@/lib/mailto";
+import { CodeLinesBackground } from "../CodeLinesBackground";
 
 export const Hero = () => (
   <section
     id="inicio"
-    className="w-full bg-[url('/bg/Intro.png')] bg-cover bg-no-repeat px-5 py-24 md:py-36"
+    className="relative w-full overflow-hidden px-5 py-24 md:py-36"
   >
-    <div className="mx-auto flex max-w-3xl flex-col items-center gap-6 text-center">
+    <CodeLinesBackground seed={7} rows={14} />
+    <div className="relative mx-auto flex max-w-3xl flex-col items-center gap-6 text-center">
       <p className="subtitle text-red">Mateo Pedehontaa · Software Developer</p>
       <h1 className="font-[Asap] text-[36px] font-bold leading-[120%] text-gray-600 md:text-[56px]">
         Desarrollo de software a medida

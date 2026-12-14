@@ -48,3 +48,59 @@
   line-height: 140%;
   font-weight: normal;
 }
+
+/* Animated background: rows of code-like lines drifting horizontally. */
+.code-lines {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  overflow: hidden;
+  pointer-events: none;
+  /* Fade the middle so the copy stays readable, and soften top and bottom. */
+  --code-lines-sides: linear-gradient(
+    to right,
+    #000 0%,
+    #000 8%,
+    rgba(0, 0, 0, 0.1) 34%,
+    rgba(0, 0, 0, 0.1) 66%,
+    #000 92%,
+    #000 100%
+  );
+  --code-lines-edges: linear-gradient(to bottom, transparent 0%, #000 18%, #000 82%, transparent 100%);
+  -webkit-mask-image: var(--code-lines-sides), var(--code-lines-edges);
+  mask-image: var(--code-lines-sides), var(--code-lines-edges);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+
+.code-lines__track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: code-lines-drift var(--duration, 80s) linear infinite;
+  animation-direction: var(--direction, normal);
+}
+
+.code-lines__pill {
+  flex: none;
+  height: 8px;
+  margin-right: 16px;
+  border-radius: 9999px;
+}
+
+@keyframes code-lines-drift {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .code-lines__track {
+    animation: none;
+  }
+}

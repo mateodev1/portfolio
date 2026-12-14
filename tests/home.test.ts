@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { readOut } from "./helpers/out";
+import { readOut, readOutCss } from "./helpers/out";
 
 const html = () => readOut("index.html");
+const css = () => readOutCss();
 
 describe("home", () => {
   it("renders every section in order", () => {
@@ -48,5 +49,17 @@ describe("home", () => {
 
   it("keeps technical jargon off the home page", () => {
     expect(html()).not.toMatch(/CI\/CD|Docker|Prometheus|ISCO|monorepo/);
+  });
+
+  it("uses the animated background instead of the images", () => {
+    // Count rendered elements only: the RSC payload repeats the attribute name.
+    expect(html().match(/<div[^>]*data-code-lines/g)).toHaveLength(2);
+    expect(html()).not.toContain("/bg/Intro.png");
+    expect(html()).not.toContain("/bg/Contacts.png");
+  });
+
+  it("stops the background under reduced motion", () => {
+    expect(/prefers-reduced-motion:\s*reduce/.test(css())).toBe(true);
+    expect(css().includes("code-lines-drift")).toBe(true);
   });
 });
