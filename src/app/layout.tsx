@@ -24,7 +24,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="es">
+    // The inline script adds a class before hydration, hence the suppressed warning.
+    <html lang="es" suppressHydrationWarning>
+      <head>
+        {/* Scroll reveals only hide content when scripts actually run. */}
+        <script dangerouslySetInnerHTML={{ __html: 'document.documentElement.classList.add("js")' }} />
+      </head>
       <body className="flex min-h-screen w-full flex-col items-center overflow-x-hidden bg-gray-200">
         <Header />
         <main className="flex w-full flex-col items-center">{children}</main>

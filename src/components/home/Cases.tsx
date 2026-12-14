@@ -1,11 +1,12 @@
 import Image from "next/image";
 import { cases } from "@/content";
 import { ExternalLink } from "../ExternalLink";
+import { Reveal } from "../Reveal";
 import { SectionHeading } from "./SectionHeading";
 
 export const Cases = () => (
   <section id="casos" className="w-full px-5 py-20">
-    <div className="mx-auto flex max-w-5xl flex-col gap-12">
+    <Reveal className="mx-auto flex max-w-5xl flex-col gap-12">
       <SectionHeading
         eyebrow="Casos reales"
         title="Proyectos que hoy están funcionando"
@@ -52,6 +53,6 @@ export const Cases = () => (
           </article>
         ))}
       </div>
-    </div>
+    </Reveal>
   </section>
 );

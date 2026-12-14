@@ -1,10 +1,11 @@
 import { plans } from "@/content";
 import { mailtoHref } from "@/lib/mailto";
+import { Reveal } from "../Reveal";
 import { SectionHeading } from "./SectionHeading";
 
 export const Plans = () => (
   <section id="planes" className="w-full px-5 py-20">
-    <div className="mx-auto flex max-w-5xl flex-col gap-12">
+    <Reveal className="mx-auto flex max-w-5xl flex-col gap-12">
       <SectionHeading
         eyebrow="Planes"
         title="Elegí cómo arrancar"
@@ -43,6 +44,6 @@ export const Plans = () => (
           </article>
         ))}
       </div>
-    </div>
+    </Reveal>
   </section>
 );

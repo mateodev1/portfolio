@@ -3,6 +3,7 @@ import { site } from "@/content";
 import { mailtoHref } from "@/lib/mailto";
 import { CodeLinesBackground } from "../CodeLinesBackground";
 import { ExternalLink } from "../ExternalLink";
+import { Reveal } from "../Reveal";
 
 export const ContactCta = () => (
   <section
@@ -10,7 +11,7 @@ export const ContactCta = () => (
     className="relative w-full overflow-hidden px-5 py-24"
   >
     <CodeLinesBackground seed={23} rows={10} />
-    <div className="relative mx-auto flex max-w-2xl flex-col items-center gap-6 text-center">
+    <Reveal className="relative mx-auto flex max-w-2xl flex-col items-center gap-6 text-center">
       <p className="subtitle text-purple">Contacto</p>
       <h2 className="title_md text-gray-600 md:text-[32px]">¿Tenés un proyecto en mente?</h2>
       <p className="text_md text-gray-400">
@@ -31,6 +32,6 @@ export const ContactCta = () => (
           <GithubLogo size={28} />
         </ExternalLink>
       </div>
-    </div>
+    </Reveal>
   </section>
 );

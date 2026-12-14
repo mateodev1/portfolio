@@ -1,9 +1,10 @@
 import { processSteps } from "@/content";
+import { Reveal } from "../Reveal";
 import { SectionHeading } from "./SectionHeading";
 
 export const Process = () => (
   <section id="como-trabajo" className="w-full bg-gray-100 px-5 py-20">
-    <div className="mx-auto flex max-w-5xl flex-col gap-12">
+    <Reveal className="mx-auto flex max-w-5xl flex-col gap-12">
       <SectionHeading
         eyebrow="Cómo trabajo"
         title="De la idea a algo que funciona, rápido"
@@ -18,6 +19,6 @@ export const Process = () => (
           </li>
         ))}
       </ol>
-    </div>
+    </Reveal>
   </section>
 );

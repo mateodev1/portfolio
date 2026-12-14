@@ -62,4 +62,22 @@ describe("home", () => {
     expect(/prefers-reduced-motion:\s*reduce/.test(css())).toBe(true);
     expect(css().includes("code-lines-drift")).toBe(true);
   });
+
+  it("wraps the sections below the hero in reveal containers", () => {
+    expect(html().match(/<div[^>]*data-reveal/g)).toHaveLength(6);
+  });
+
+  it("only hides reveal content when JavaScript is running", () => {
+    expect(/\.js \[data-reveal\]:not\(\[data-visible\]\)/.test(css())).toBe(true);
+    expect(/(^|\})\[data-reveal\]\s*\{[^}]*opacity:\s*0/.test(css())).toBe(false);
+  });
+
+  it("marks the document as scripted before paint", () => {
+    expect(html()).toContain('document.documentElement.classList.add("js")');
+  });
+
+  it("staggers the hero entrance", () => {
+    expect(html().match(/hero-enter/g)!.length).toBeGreaterThanOrEqual(4);
+    expect(css().includes("enter-up")).toBe(true);
+  });
 });

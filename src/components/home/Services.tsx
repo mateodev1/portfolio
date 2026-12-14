@@ -1,6 +1,7 @@
 import { Desktop, Robot, RocketLaunch, Storefront } from "@phosphor-icons/react/dist/ssr";
 import type { ServiceIcon } from "@/content";
 import { services } from "@/content";
+import { Reveal } from "../Reveal";
 import { SectionHeading } from "./SectionHeading";
 
 const icons: Record<ServiceIcon, typeof Desktop> = {
@@ -12,7 +13,7 @@ const icons: Record<ServiceIcon, typeof Desktop> = {
 
 export const Services = () => (
   <section id="servicios" className="w-full px-5 py-20">
-    <div className="mx-auto flex max-w-5xl flex-col gap-12">
+    <Reveal className="mx-auto flex max-w-5xl flex-col gap-12">
       <SectionHeading
         eyebrow="Qué hago"
         title="Software pensado para cómo trabaja tu negocio"
@@ -30,6 +31,6 @@ export const Services = () => (
           );
         })}
       </div>
-    </div>
+    </Reveal>
   </section>
 );

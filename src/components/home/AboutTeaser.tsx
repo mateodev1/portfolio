@@ -1,9 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
+import { Reveal } from "../Reveal";
 
 export const AboutTeaser = () => (
   <section id="quien-soy" className="w-full bg-gray-100 px-5 py-20">
-    <div className="mx-auto flex max-w-3xl flex-col items-center gap-6 text-center md:flex-row md:text-left">
+    <Reveal className="mx-auto flex max-w-3xl flex-col items-center gap-6 text-center md:flex-row md:text-left">
       <Image
         src="/avatar.png"
         alt="Mateo Pedehontaa"
@@ -22,6 +23,6 @@ export const AboutTeaser = () => (
           Ver mi experiencia y perfil técnico →
         </Link>
       </div>
-    </div>
+    </Reveal>
   </section>
 );
