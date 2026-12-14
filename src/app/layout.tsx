@@ -4,6 +4,16 @@ import { site } from "@/content";
 
 import "./globals.css";
 
+/**
+ * Enables the hidden-until-revealed state, then gives it back if the app
+ * bundle never starts (failed chunk, blocked script), so content cannot stay hidden.
+ */
+const revealGate =
+  'document.documentElement.classList.add("js");' +
+  "setTimeout(function(){" +
+  'if(!window.__revealReady)document.documentElement.classList.remove("js")' +
+  "},3000)";
+
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: site.title,
@@ -28,7 +38,7 @@ export default function RootLayout({
     <html lang="es" suppressHydrationWarning>
       <head>
         {/* Scroll reveals only hide content when scripts actually run. */}
-        <script dangerouslySetInnerHTML={{ __html: 'document.documentElement.classList.add("js")' }} />
+        <script dangerouslySetInnerHTML={{ __html: revealGate }} />
       </head>
       <body className="flex min-h-screen w-full flex-col items-center overflow-x-hidden bg-gray-200">
         <Header />

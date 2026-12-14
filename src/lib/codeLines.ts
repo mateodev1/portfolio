@@ -10,7 +10,13 @@ export type CodeLineRow = {
 const NEUTRAL = "#292C34";
 const ACCENTS = ["#E3646E", "#BB72E9", "#3996DB", "#82BC4F", "#EABD5F"];
 
-const PILLS_PER_ROW = 18;
+/** Horizontal space after each pill; keep in sync with `.code-lines__pill` in globals.css. */
+export const PILL_GAP = 16;
+/**
+ * The loop shifts by exactly one pill set, so a set narrower than the screen
+ * would leave an empty edge. 3840px covers a 4K-wide viewport.
+ */
+export const MIN_SET_WIDTH = 3840;
 const MIN_DURATION = 40;
 const MAX_DURATION = 110;
 
@@ -33,14 +39,18 @@ export const buildCodeLineRows = (seed: number, count: number): CodeLineRow[] =>
   const between = (min: number, max: number) => min + random() * (max - min);
 
   const rows = Array.from({ length: count }, (): CodeLineRow => {
-    const pills = Array.from({ length: PILLS_PER_ROW }, (): CodeLinePill => {
+    const pills: CodeLinePill[] = [];
+    let setWidth = 0;
+    while (setWidth < MIN_SET_WIDTH) {
       const neutral = random() < 0.5;
-      return {
+      const pill: CodeLinePill = {
         width: Math.round(between(40, 220)),
         color: neutral ? NEUTRAL : ACCENTS[Math.floor(random() * ACCENTS.length)],
         opacity: round(neutral ? between(0.6, 1) : between(0.2, 0.5)),
       };
-    });
+      pills.push(pill);
+      setWidth += pill.width + PILL_GAP;
+    }
     return {
       pills,
       duration: Math.round(between(MIN_DURATION, MAX_DURATION)),

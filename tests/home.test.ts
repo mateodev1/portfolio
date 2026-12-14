@@ -86,4 +86,9 @@ describe("home", () => {
     expect(html().match(/class="[^"]*btn-press/g)!.length).toBeGreaterThanOrEqual(5);
     expect(css().includes(".card-lift:hover")).toBe(true);
   });
+
+  it("shows the sections again if the page scripts never start", () => {
+    expect(html()).toContain('classList.remove("js")');
+    expect(html()).toContain("__revealReady");
+  });
 });
