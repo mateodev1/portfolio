@@ -1,4 +1,5 @@
 import http from "node:http";
+import https from "node:https";
 import { describe, expect, it } from "vitest";
 
 const base = process.env.SERVE_URL ?? "";
@@ -9,8 +10,8 @@ const get = (path: string) => fetch(new URL(path, base), { redirect: "manual" })
 const getWithHost = (path: string, host: string) =>
   new Promise<{ status: number; location?: string }>((resolve, reject) => {
     const url = new URL(path, base);
-    http
-      .get({ hostname: url.hostname, port: url.port, path: url.pathname, headers: { host } }, (res) => {
+    (url.protocol === "https:" ? https : http)
+      .get({ hostname: url.hostname, port: url.port, path: url.pathname, headers: { host }, servername: host }, (res) => {
         res.resume();
         resolve({ status: res.statusCode ?? 0, location: res.headers.location });
       })
