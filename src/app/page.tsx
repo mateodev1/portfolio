@@ -1,10 +1,11 @@
-import { AboutTeaser, Cases, ContactCta, Hero, Process, Services } from "@/components";
+import { AboutTeaser, Cases, ContactCta, Hero, Plans, Process, Services } from "@/components";
 
 export default function HomePage() {
   return (
     <>
       <Hero />
       <Services />
+      <Plans />
       <Process />
       <Cases />
       <AboutTeaser />

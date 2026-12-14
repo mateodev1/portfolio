@@ -5,10 +5,24 @@ const html = () => readOut("index.html");
 
 describe("home", () => {
   it("renders every section in order", () => {
-    const ids = ["inicio", "servicios", "como-trabajo", "casos", "quien-soy", "contacto"];
+    const ids = ["inicio", "servicios", "planes", "como-trabajo", "casos", "quien-soy", "contacto"];
     const positions = ids.map((id) => html().indexOf(`id="${id}"`));
     expect(positions.every((p) => p >= 0)).toBe(true);
     expect([...positions].sort((a, b) => a - b)).toEqual(positions);
+  });
+
+  it("shows the plans with a mail action each", () => {
+    expect(html()).toContain("desde USD 80");
+    expect(html()).toContain("desde USD 200");
+    expect(html()).toContain("Recomendado");
+    expect(html()).toContain(`subject=${encodeURIComponent("Plan: Sistema o plataforma")}`);
+    expect(html()).toContain('href="/#planes"');
+  });
+
+  it("names the plan in each plan button for screen readers", () => {
+    expect(html()).toContain('aria-label="Quiero una landing: Landing"');
+    expect(html()).toContain('aria-label="Quiero este plan: Sistema o plataforma"');
+    expect(html()).toContain('aria-label="Charlemos: Proyecto a medida"');
   });
 
   it("offers email as the only contact action", () => {

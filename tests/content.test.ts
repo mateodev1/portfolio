@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { cases, processSteps, profile, services, site } from "../src/content";
+import { cases, plans, processSteps, profile, services, site } from "../src/content";
 
 const allStrings = (value: unknown): string[] =>
   typeof value === "string"
@@ -8,7 +8,7 @@ const allStrings = (value: unknown): string[] =>
       ? Object.values(value).flatMap(allStrings)
       : [];
 
-const content = { site, services, processSteps, cases, profile };
+const content = { site, services, plans, processSteps, cases, profile };
 
 describe("content", () => {
   it("never promises a low price", () => {
@@ -32,6 +32,23 @@ describe("content", () => {
     expect(services.map((s) => s.id)).toEqual(["sistemas", "tiendas", "mvp", "ia"]);
     expect(processSteps).toHaveLength(3);
     expect(cases.map((c) => c.id)).toEqual(["agro-prevision", "tienda-supermercado", "serengpt"]);
+  });
+
+  it("offers the three planned plans", () => {
+    expect(plans.map((p) => [p.id, p.price])).toEqual([
+      ["landing", "desde USD 80"],
+      ["sistema", "desde USD 200"],
+      ["a-medida", "A charlar"],
+    ]);
+    expect(plans.filter((p) => p.recommended).map((p) => p.id)).toEqual(["sistema"]);
+    expect(plans.find((p) => p.id === "sistema")?.maintenance).toMatch(/USD 10\/mes/);
+    expect(plans.find((p) => p.id === "a-medida")?.maintenance).toBeUndefined();
+  });
+
+  it("never promises guaranteed uptime or refunds", () => {
+    for (const text of allStrings(plans)) {
+      expect(text).not.toMatch(/99[,.]9|alta disponibilidad|garant|devol|reembols/i);
+    }
   });
 
   it("matches the LinkedIn experience", () => {

@@ -3,6 +3,7 @@ import { mailtoHref } from "@/lib/mailto";
 
 const links = [
   { href: "/#servicios", label: "Servicios" },
+  { href: "/#planes", label: "Planes" },
   { href: "/#casos", label: "Casos" },
   { href: "/sobre-mi/", label: "Sobre mí" },
 ];
@@ -14,11 +15,11 @@ export const Header = () => (
         mat<span className="text-red">dev</span>
       </Link>
       <div className="flex items-center gap-4 md:gap-8">
-        {links.map(({ href, label }, i) => (
+        {links.map(({ href, label }) => (
           <Link
             key={href}
             href={href}
-            className={`text_sm text-gray-500 hover:text-gray-600 ${i < 2 ? "hidden md:inline" : ""}`}
+            className={`text_sm text-gray-500 hover:text-gray-600 ${href.startsWith("/#") ? "hidden md:inline" : ""}`}
           >
             {label}
           </Link>

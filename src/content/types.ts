@@ -7,6 +7,17 @@ export interface Service {
   icon: ServiceIcon;
 }
 
+export interface Plan {
+  id: "landing" | "sistema" | "a-medida";
+  name: string;
+  price: string;
+  /** Only on plans with a monthly fee */
+  maintenance?: string;
+  description: string;
+  cta: string;
+  recommended?: boolean;
+}
+
 export interface ProcessStep {
   title: string;
   description: string;
