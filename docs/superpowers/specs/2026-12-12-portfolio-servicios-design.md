@@ -11,9 +11,10 @@ infraestructura, coordinación de un equipo) y tiene productos propios en
 producción.
 
 El objetivo es que el sitio **venda desarrollo de software a medida** a pymes y
-negocios de Argentina, apoyado en una idea central: **hoy, con IA, el software
-a medida se hace en semanas, no en meses**. Eso vuelve accesible algo que antes
-no se justificaba. El perfil de Mateo pasa a ser el respaldo de esa promesa, no
+negocios de Argentina, apoyado en una idea central: **desarrollo rápido y
+sólido, de la idea al software funcionando**. (Actualizado 2026-12-13: la IA ya
+no se usa como argumento de velocidad en la home y los precios se publican; ver
+`2026-12-13-planes-design.md`.) El perfil de Mateo pasa a ser el respaldo de esa promesa, no
 el centro de la página.
 
 Segundo público: un reclutador que entra a "Sobre mí" debe encontrar la
@@ -23,7 +24,7 @@ experiencia y el perfil técnico completos.
 
 - Home dirigida a pymes argentinas, en español, con una única acción: escribir
   por mail.
-- Mensaje: rápido gracias a la IA, sólido porque sabe llevarlo a producción
+- Mensaje: desarrollo rápido, sólido porque sabe llevarlo a producción
   (infraestructura, despliegues, monitoreo, backups).
 - Página `/sobre-mi` con experiencia, proyectos y stack para reclutadores.
 - Sitio 100% estático: sin base de datos, sin autenticación, sin servidor.
@@ -31,14 +32,14 @@ experiencia y el perfil técnico completos.
 
 ## No objetivos
 
-- Blog, formulario con backend, versión en inglés, precios publicados.
+- Blog, formulario con backend, versión en inglés.
 - Panel para cargar proyectos: el contenido se edita en archivos del repo.
 - WhatsApp u otros canales de contacto como acción principal.
 
 ## Anti-objetivos (sería un fracaso aunque funcione)
 
-- Decir "barato" explícitamente. La accesibilidad se infiere de "rápido con
-  IA"; nunca se promete precio bajo.
+- Decir "barato" explícitamente. Los precios se publican como "desde", sin
+  adjetivos sobre el precio.
 - Sonar a "hago apps con IA" genérico: la diferencia es la experiencia real en
   producción, y tiene que verse.
 - Inventar datos: todo logro, fecha, proyecto o cifra sale del LinkedIn de
@@ -61,7 +62,7 @@ resultado.
 
 ### Home `/` (pymes)
 
-1. **Hero**: la promesa (software a medida en semanas gracias a la IA), una
+1. **Hero**: la promesa (software a medida, desarrollo rápido), una
    bajada corta y el botón "Escribime" (mailto).
 2. **Qué hago**: 3–4 tipos de proyecto en lenguaje de negocio. Propuesta:
    sistemas internos a medida (reemplazar planillas), tiendas online,

@@ -23,7 +23,7 @@ Caddy 2, cloudflared.
 - Rama de trabajo: `feat/servicios-estatico`. Commits en conventional commits, sin líneas de atribución.
 - Sitio 100% estático: nada de Prisma, next-auth, server actions, rutas API ni middleware.
 - Idioma de la interfaz: español rioplatense neutro y profesional (voseo en llamados a la acción: "Escribime", "Contame").
-- Nunca aparecen en la copia: "barato", "económico", "low cost", "precio bajo". La accesibilidad se infiere de "rápido gracias a la IA".
+- Nunca aparecen en la copia: "barato", "económico", "low cost", "precio bajo". Los precios se publican como "desde", sin adjetivos sobre el precio.
 - Lenguaje técnico (CI/CD, Docker, ISCO, etc.) solo en `/sobre-mi`; la home habla en términos de negocio.
 - Todo hecho, fecha, logro o cifra sale del Anexo A del spec. No se inventa nada (ni clientes, ni métricas, ni testimonios).
 - URL canónica: `https://matdev.site`. Email de contacto: `mateopedehonta@gmail.com`, siempre como `mailto:`.

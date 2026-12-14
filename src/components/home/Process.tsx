@@ -7,7 +7,7 @@ export const Process = () => (
       <SectionHeading
         eyebrow="Cómo trabajo"
         title="De la idea a algo que funciona, rápido"
-        description="La IA acelera la construcción. La experiencia hace que lo que se construye sea sólido."
+        description="Trabajo rápido, sin descuidar que lo que se construye sea sólido."
       />
       <ol className="grid grid-cols-1 gap-6 md:grid-cols-3">
         {processSteps.map(({ title, description }, index) => (
